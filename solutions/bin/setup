@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -e
+
+echo "==> Installing dependencies..."
+bundle install
+
+echo ""
+echo "==> Running tests..."
+bundle exec rspec
+
+echo ""
+echo "==> Setup complete! ✓"
+echo ""
+echo "To start the server:"
+echo "  ./solutions/bin/hotel_registration"
