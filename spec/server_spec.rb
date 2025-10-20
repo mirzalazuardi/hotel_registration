@@ -61,6 +61,71 @@ RSpec.describe 'Hotel Registration API' do
     end
   end
 
+  describe 'GET /status' do
+    before do
+      post '/hotel', { rooms: 3 }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+    end
+
+    it 'returns occupied rooms' do
+      post '/checkin', { name: 'Alice', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+      post '/checkin', { name: 'Bob', district: 'District B' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+
+      get '/status'
+
+      expect(last_response).to be_ok
+      expect(JSON.parse(last_response.body)).to eq({
+                                                      'rooms' => [
+                                                        { 'room_number' => 1, 'guest_name' => 'Alice',
+                                                          'district' => 'District A' },
+                                                        { 'room_number' => 2, 'guest_name' => 'Bob',
+                                                          'district' => 'District B' }
+                                                      ]
+                                                    })
+    end
+  end
+
+  describe 'GET /guests/district/:district' do
+    before do
+      post '/hotel', { rooms: 5 }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+    end
+
+    it 'returns guests from specified district' do
+      post '/checkin', { name: 'Alice', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+      post '/checkin', { name: 'Bob', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+      post '/checkin', { name: 'Charlie', district: 'District B' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+
+      get '/guests/district/District%20A'
+
+      expect(last_response).to be_ok
+      expect(JSON.parse(last_response.body)).to eq({ 'guests' => %w[Alice Bob] })
+    end
+  end
+
+  describe 'GET /rooms/district/:district' do
+    before do
+      post '/hotel', { rooms: 5 }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+    end
+
+    it 'returns room numbers for specified district' do
+      post '/checkin', { name: 'Alice', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+      post '/checkin', { name: 'Bob', district: 'District B' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+      post '/checkin', { name: 'Charlie', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+
+      get '/rooms/district/District%20A'
+
+      expect(last_response).to be_ok
+      expect(JSON.parse(last_response.body)).to eq({ 'rooms' => [1, 3] })
+    end
+  end
+
   describe 'GET /guest/:name/room' do
     before do
       post '/hotel', { rooms: 5 }.to_json, { 'CONTENT_TYPE' => 'application/json' }

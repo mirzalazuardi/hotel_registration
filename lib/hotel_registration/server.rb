@@ -38,6 +38,21 @@ module HotelRegistration
       hotel.checkout(room_number)
       { message: "Room number #{room_number} is available" }.to_json
     end
+
+    get '/status' do
+      hotel.status.to_json
+    end
+
+    get '/guests/district/:district' do
+      district = params[:district]
+      { guests: hotel.guests_by_district(district) }.to_json
+    end
+
+    get '/rooms/district/:district' do
+      district = params[:district]
+      { rooms: hotel.rooms_by_district(district) }.to_json
+    end
+
     get '/guest/:name/room' do
       name = params[:name]
       room = hotel.find_guest_room(name)
