@@ -59,4 +59,31 @@ RSpec.describe HotelRegistration::Hotel do
       expect(hotel.rooms[0]).to be_nil
     end
   end
+  describe '#guests_by_district' do
+    it 'returns guests from specified district' do
+      hotel = described_class.new
+      hotel.create_hotel(5)
+      hotel.check_in('Alice', 'District A')
+      hotel.check_in('Bob', 'District A')
+      hotel.check_in('Charlie', 'District B')
+
+      guests = hotel.guests_by_district('District A')
+
+      expect(guests).to eq(%w[Alice Bob])
+    end
+  end
+
+  describe '#rooms_by_district' do
+    it 'returns room numbers for specified district' do
+      hotel = described_class.new
+      hotel.create_hotel(5)
+      hotel.check_in('Alice', 'District A')
+      hotel.check_in('Bob', 'District B')
+      hotel.check_in('Charlie', 'District A')
+
+      rooms = hotel.rooms_by_district('District A')
+
+      expect(rooms).to eq([1, 3])
+    end
+  end
 end

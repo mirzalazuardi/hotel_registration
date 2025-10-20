@@ -31,5 +31,14 @@ module HotelRegistration
 
       @rooms[index] = nil
     end
+    def guests_by_district(district)
+      @rooms.compact.select { |guest| guest[:district] == district }.map { |guest| guest[:name] }
+    end
+
+    def rooms_by_district(district)
+      @rooms.each_with_index.select do |guest, _index|
+        guest && guest[:district] == district
+      end.map { |_guest, index| index + 1 }
+    end
   end
 end
