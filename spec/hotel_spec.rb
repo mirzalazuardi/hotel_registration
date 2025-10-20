@@ -105,4 +105,21 @@ RSpec.describe HotelRegistration::Hotel do
       expect(rooms).to eq([1, 3])
     end
   end
+
+  describe '#find_guest_room' do
+    it 'returns room number for checked-in guest' do
+      hotel = described_class.new
+      hotel.create_hotel(3)
+      hotel.check_in('Alice', 'District A')
+
+      expect(hotel.find_guest_room('Alice')).to eq(1)
+    end
+
+    it 'returns nil for non-existent guest' do
+      hotel = described_class.new
+      hotel.create_hotel(3)
+
+      expect(hotel.find_guest_room('NonExistent')).to be_nil
+    end
+  end
 end
