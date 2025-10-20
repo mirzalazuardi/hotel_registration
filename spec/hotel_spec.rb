@@ -59,6 +59,25 @@ RSpec.describe HotelRegistration::Hotel do
       expect(hotel.rooms[0]).to be_nil
     end
   end
+
+  describe '#status' do
+    it 'returns only occupied rooms' do
+      hotel = described_class.new
+      hotel.create_hotel(3)
+      hotel.check_in('Alice', 'District A')
+      hotel.check_in('Bob', 'District B')
+
+      status = hotel.status
+
+      expect(status).to eq({
+                             rooms: [
+                               { room_number: 1, guest_name: 'Alice', district: 'District A' },
+                               { room_number: 2, guest_name: 'Bob', district: 'District B' }
+                             ]
+                           })
+    end
+  end
+
   describe '#guests_by_district' do
     it 'returns guests from specified district' do
       hotel = described_class.new
