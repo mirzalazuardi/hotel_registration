@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+
+echo "Starting Hotel Registration API on port 8080..."
+ruby -Ilib lib/hotel_registration/server.rb
