@@ -24,5 +24,12 @@ module HotelRegistration
       @rooms[index] = { name: clean_name, district: clean_district }
       index + 1
     end
+
+    def checkout(room_number)
+      index = room_number.to_i - 1
+      return if index.negative? || index >= @rooms.length
+
+      @rooms[index] = nil
+    end
   end
 end

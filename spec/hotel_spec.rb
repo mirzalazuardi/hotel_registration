@@ -47,4 +47,16 @@ RSpec.describe HotelRegistration::Hotel do
         .to raise_error(HotelRegistration::HotelFullError)
     end
   end
+
+  describe '#checkout' do
+    it 'frees the room' do
+      hotel = described_class.new
+      hotel.create_hotel(3)
+      hotel.check_in('Alice', 'District A')
+
+      hotel.checkout(1)
+
+      expect(hotel.rooms[0]).to be_nil
+    end
+  end
 end
