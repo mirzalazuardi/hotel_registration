@@ -38,6 +38,16 @@ module HotelRegistration
       hotel.checkout(room_number)
       { message: "Room number #{room_number} is available" }.to_json
     end
+    get '/guest/:name/room' do
+      name = params[:name]
+      room = hotel.find_guest_room(name)
+      if room
+        { room_number: room }.to_json
+      else
+        { error: 'Not found' }.to_json
+      end
+    end
+
     private
 
     def hotel

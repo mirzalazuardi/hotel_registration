@@ -61,4 +61,26 @@ RSpec.describe 'Hotel Registration API' do
     end
   end
 
+  describe 'GET /guest/:name/room' do
+    before do
+      post '/hotel', { rooms: 5 }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+    end
+
+    it 'returns room number for checked-in guest' do
+      post '/checkin', { name: 'Alice', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+
+      get '/guest/Alice/room'
+
+      expect(last_response).to be_ok
+      expect(JSON.parse(last_response.body)).to eq({ 'room_number' => 1 })
+    end
+
+    it 'returns error for non-existent guest' do
+      get '/guest/NonExistent/room'
+
+      expect(last_response).to be_ok
+      expect(JSON.parse(last_response.body)).to eq({ 'error' => 'Not found' })
+    end
+  end
 end
