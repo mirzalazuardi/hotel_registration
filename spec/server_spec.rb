@@ -45,4 +45,20 @@ RSpec.describe 'Hotel Registration API' do
       expect(JSON.parse(last_response.body)).to eq({ 'error' => 'Hotel full' })
     end
   end
+
+  describe 'POST /checkout' do
+    before do
+      post '/hotel', { rooms: 3 }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+    end
+
+    it 'frees the room' do
+      post '/checkin', { name: 'Alice', district: 'District A' }.to_json,
+           { 'CONTENT_TYPE' => 'application/json' }
+      post '/checkout', { room_number: 1 }.to_json, { 'CONTENT_TYPE' => 'application/json' }
+
+      expect(last_response).to be_ok
+      expect(JSON.parse(last_response.body)).to eq({ 'message' => 'Room number 1 is available' })
+    end
+  end
+
 end

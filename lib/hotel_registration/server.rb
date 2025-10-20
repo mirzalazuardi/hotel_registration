@@ -32,6 +32,12 @@ module HotelRegistration
       { error: 'Hotel full' }.to_json
     end
 
+    post '/checkout' do
+      data = JSON.parse(request.body.read)
+      room_number = data['room_number']
+      hotel.checkout(room_number)
+      { message: "Room number #{room_number} is available" }.to_json
+    end
     private
 
     def hotel
