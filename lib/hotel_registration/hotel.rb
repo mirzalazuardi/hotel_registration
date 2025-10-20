@@ -14,5 +14,15 @@ module HotelRegistration
       @rooms = Array.new(room_count)
     end
 
+    def check_in(name, district)
+      clean_name = name.to_s.strip
+      clean_district = district.to_s.strip
+
+      index = @rooms.index(&:nil?)
+      raise HotelFullError unless index
+
+      @rooms[index] = { name: clean_name, district: clean_district }
+      index + 1
+    end
   end
 end
