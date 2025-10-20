@@ -24,6 +24,13 @@ module HotelRegistration
       { message: "Created a hotel registration system with #{rooms} rooms", rooms: rooms }.to_json
     end
 
+    post '/checkin' do
+      data = JSON.parse(request.body.read)
+      room = hotel.check_in(data['name'], data['district'])
+      { message: "Allocated room number: #{room}", room_number: room }.to_json
+    rescue HotelFullError
+      { error: 'Hotel full' }.to_json
+    end
 
     private
 
